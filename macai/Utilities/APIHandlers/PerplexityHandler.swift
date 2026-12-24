@@ -143,6 +143,9 @@ class PerplexityHandler: APIService {
         request.httpMethod = "POST"
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        if baseURL.host?.lowercased() == "api.perplexity.ai" {
+            request.setValue("macai", forHTTPHeaderField: "X-Pplx-Integration")
+        }
 
         let jsonDict: [String: Any] = [
             "model": self.model,
